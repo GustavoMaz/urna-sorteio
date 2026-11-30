@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Urna do Anime Secreto</title>
+<script>
+  // O GitHub Pages serve este arquivo para qualquer caminho que não existe,
+  // como /urna-sorteio/luis/<id>. Ele redireciona para /urna-sorteio/#luis/<id>,
+  // que o index.html sabe ler.
+  (function () {
+    var base = '/urna-sorteio/';
+    var path = location.pathname;
+    var rest = path.indexOf(base) === 0 ? path.slice(base.length) : path.replace(/^\//, '');
+    rest = rest.replace(/\/+$/, '');
+    location.replace(base + (rest ? '#' + rest : ''));
+  })();
+</script>
+</head>
+<body style="background:#160c33"></body>
+</html>

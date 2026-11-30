@@ -3,8 +3,12 @@
 // Uso:
 //   node gerar-links.js [URL_BASE] [--novo]
 //
-//   URL_BASE  endereço onde o index.html está publicado (padrão: http://127.0.0.1:5599/)
+//   URL_BASE  endereço onde o site está publicado (padrão: https://gustavomaz.github.io/urna-sorteio/)
 //   --novo    descarta o sorteio salvo em sorteio.json e sorteia de novo
+//
+// Os links ficam no formato URL_BASE/<pessoa>/<id>. No GitHub Pages esse caminho
+// não existe como arquivo: o 404.html recebe o acesso e redireciona para
+// index.html#<pessoa>/<id>, que é onde a página lê o resultado.
 //
 // O resultado do sorteio nunca é impresso: sorteio.json guarda só os códigos
 // embaralhados, e links.txt traz um link por pessoa. Cada link revela apenas
@@ -19,8 +23,8 @@ const KEY = 'anime-secreto'; // precisa ser igual ao LINK_KEY do index.html
 
 const args = process.argv.slice(2);
 const fresh = args.includes('--novo');
-let base = args.find((a) => !a.startsWith('--')) || 'http://127.0.0.1:5599/';
-if (!base.endsWith('/') && !base.endsWith('.html')) base += '/';
+let base = args.find((a) => !a.startsWith('--')) || 'https://gustavomaz.github.io/urna-sorteio/';
+if (!base.endsWith('/')) base += '/';
 
 const DRAW_FILE = path.join(__dirname, 'sorteio.json');
 const LINKS_FILE = path.join(__dirname, 'links.txt');
@@ -74,6 +78,6 @@ if (!fresh && fs.existsSync(DRAW_FILE)) {
   console.log('Novo sorteio feito e salvo em sorteio.json.');
 }
 
-const lines = draw.map(({ name, code }) => `${name}: ${base}#${slug(name)}/${code}`);
+const lines = draw.map(({ name, code }) => `${name}: ${base}${slug(name)}/${code}`);
 fs.writeFileSync(LINKS_FILE, lines.join('\n') + '\n');
 console.log(`${lines.length} links gravados em links.txt`);
